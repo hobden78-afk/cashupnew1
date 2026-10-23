@@ -508,6 +508,8 @@ export const DeltaSheetForm: React.FC<DeltaSheetFormProps> = ({
 
             {/* Desktop Calculator */}
             <button
+              type="button"
+              tabIndex={-1}
               onClick={() => {
                 setSelectedTillIndex(0);
                 setCalcTargetField("col1ExpectedCash");
@@ -702,6 +704,7 @@ export const DeltaSheetForm: React.FC<DeltaSheetFormProps> = ({
                   {!isLocked && (
                     <button
                       type="button"
+                      tabIndex={-1}
                       onClick={() => handleOpenCalcForField(onlineSalesIdx, "col2ExpectedCard")}
                       className="bg-sky-400 text-slate-950 px-1.5 py-0.5 rounded hover:bg-sky-300 text-[10px] font-bold flex items-center gap-0.5 shadow-xs cursor-pointer active:scale-95 transition-all"
                       title="Open Slips Adder / Calculator for Online Card Takings"
@@ -883,6 +886,8 @@ export const DeltaSheetForm: React.FC<DeltaSheetFormProps> = ({
 
                   {!isLocked && (
                     <button
+                      type="button"
+                      tabIndex={-1}
                       onClick={() => handleOpenCalcForTill(idx)}
                       className="flex items-center gap-1 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-2.5 py-1 rounded shadow-xs active:scale-95 transition-all cursor-pointer"
                     >
@@ -938,6 +943,7 @@ export const DeltaSheetForm: React.FC<DeltaSheetFormProps> = ({
                         {!isLocked && (
                           <button
                             type="button"
+                            tabIndex={-1}
                             onClick={() =>
                               handleOpenCalcForField(idx, "col1ExpectedCash")
                             }
@@ -978,6 +984,7 @@ export const DeltaSheetForm: React.FC<DeltaSheetFormProps> = ({
                         {!isLocked && (
                           <button
                             type="button"
+                            tabIndex={-1}
                             onClick={() =>
                               handleOpenCalcForField(idx, "col2ExpectedCard")
                             }
@@ -1040,6 +1047,7 @@ export const DeltaSheetForm: React.FC<DeltaSheetFormProps> = ({
                         {!isLocked && (
                           <button
                             type="button"
+                            tabIndex={-1}
                             onClick={() =>
                               handleOpenCalcForField(idx, "col4BankingCash")
                             }
@@ -1076,6 +1084,7 @@ export const DeltaSheetForm: React.FC<DeltaSheetFormProps> = ({
                         {!isLocked && (
                           <button
                             type="button"
+                            tabIndex={-1}
                             onClick={() =>
                               handleOpenCalcForField(idx, "col5FloatCash")
                             }
@@ -1333,6 +1342,7 @@ export const DeltaSheetForm: React.FC<DeltaSheetFormProps> = ({
                         {!isLocked && (
                           <button
                             type="button"
+                            tabIndex={-1}
                             onClick={() =>
                               handleOpenCalcForField(idx, "col1ExpectedCash")
                             }
@@ -1379,6 +1389,7 @@ export const DeltaSheetForm: React.FC<DeltaSheetFormProps> = ({
                       {!isLocked && (
                         <button
                           type="button"
+                          tabIndex={-1}
                           onClick={() =>
                             handleOpenCalcForField(idx, "col2ExpectedCard")
                           }
@@ -1417,6 +1428,7 @@ export const DeltaSheetForm: React.FC<DeltaSheetFormProps> = ({
                       {!isLocked && (
                         <button
                           type="button"
+                          tabIndex={-1}
                           onClick={() =>
                             handleOpenCalcForField(idx, "col4BankingCash")
                           }
@@ -1447,6 +1459,7 @@ export const DeltaSheetForm: React.FC<DeltaSheetFormProps> = ({
                       {!isLocked && (
                         <button
                           type="button"
+                          tabIndex={-1}
                           onClick={() =>
                             handleOpenCalcForField(idx, "col5FloatCash")
                           }

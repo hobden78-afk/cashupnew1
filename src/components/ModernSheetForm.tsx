@@ -488,6 +488,8 @@ export const ModernSheetForm: React.FC<ModernSheetFormProps> = ({
 
           {/* Desktop Calculator Toolbar Button */}
           <button
+            type="button"
+            tabIndex={-1}
             onClick={() => {
               setSelectedTillIndex(0);
               setCalcTargetField("col1ExpectedCash");
@@ -949,6 +951,7 @@ export const ModernSheetForm: React.FC<ModernSheetFormProps> = ({
                   {!isLocked && (
                     <button
                       type="button"
+                      tabIndex={-1}
                       onClick={() => handleOpenCalcForField(onlineSalesIdx, "col2ExpectedCard")}
                       className="bg-sky-400 text-black px-1.5 py-0.5 hover:bg-sky-300 border border-black shadow-xs font-bold text-[10px] flex items-center gap-0.5 cursor-pointer active:scale-95 transition-all"
                       title="Open Slips Adder / Calculator for Online Card Takings"
@@ -1103,6 +1106,8 @@ export const ModernSheetForm: React.FC<ModernSheetFormProps> = ({
                   </span>
                   {!isLocked && (
                     <button
+                      type="button"
+                      tabIndex={-1}
                       onClick={() => handleOpenCalc(idx)}
                       className="flex items-center gap-1 text-xs font-bold bg-amber-400 border border-black px-2 py-1 shadow-xs"
                     >
@@ -1141,6 +1146,7 @@ export const ModernSheetForm: React.FC<ModernSheetFormProps> = ({
                       {!isLocked && (
                         <button
                           type="button"
+                          tabIndex={-1}
                           onClick={() =>
                             handleOpenCalcForField(idx, "col1ExpectedCash")
                           }
@@ -1173,6 +1179,7 @@ export const ModernSheetForm: React.FC<ModernSheetFormProps> = ({
                       {!isLocked && (
                         <button
                           type="button"
+                          tabIndex={-1}
                           onClick={() =>
                             handleOpenCalcForField(idx, "col2ExpectedCard")
                           }
@@ -1217,6 +1224,7 @@ export const ModernSheetForm: React.FC<ModernSheetFormProps> = ({
                       {!isLocked && (
                         <button
                           type="button"
+                          tabIndex={-1}
                           onClick={() =>
                             handleOpenCalcForField(idx, "col4BankingCash")
                           }
@@ -1249,6 +1257,7 @@ export const ModernSheetForm: React.FC<ModernSheetFormProps> = ({
                       {!isLocked && (
                         <button
                           type="button"
+                          tabIndex={-1}
                           onClick={() =>
                             handleOpenCalcForField(idx, "col5FloatCash")
                           }
@@ -1409,6 +1418,8 @@ export const ModernSheetForm: React.FC<ModernSheetFormProps> = ({
                       <span className="font-sans">{row.name}</span>
                       {!isLocked && (
                         <button
+                          type="button"
+                          tabIndex={-1}
                           onClick={() => handleOpenCalc(idx)}
                           title="Open Cash Calculator"
                           className="text-zinc-500 hover:text-black p-1 rounded transition-colors"
@@ -1447,6 +1458,7 @@ export const ModernSheetForm: React.FC<ModernSheetFormProps> = ({
                         {!isLocked && (
                           <button
                             type="button"
+                            tabIndex={-1}
                             onClick={() =>
                               handleOpenCalcForField(idx, "col1ExpectedCash")
                             }
@@ -1474,6 +1486,7 @@ export const ModernSheetForm: React.FC<ModernSheetFormProps> = ({
                         {!isLocked && (
                           <button
                             type="button"
+                            tabIndex={-1}
                             onClick={() =>
                               handleOpenCalcForField(idx, "col2ExpectedCard")
                             }
@@ -1506,6 +1519,7 @@ export const ModernSheetForm: React.FC<ModernSheetFormProps> = ({
                         {!isLocked && (
                           <button
                             type="button"
+                            tabIndex={-1}
                             onClick={() =>
                               handleOpenCalcForField(idx, "col4BankingCash")
                             }
@@ -1533,6 +1547,7 @@ export const ModernSheetForm: React.FC<ModernSheetFormProps> = ({
                         {!isLocked && (
                           <button
                             type="button"
+                            tabIndex={-1}
                             onClick={() =>
                               handleOpenCalcForField(idx, "col5FloatCash")
                             }
