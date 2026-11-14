@@ -19,6 +19,7 @@ import {
   FileSpreadsheet,
   Menu,
   Globe,
+  CreditCard,
 } from 'lucide-react';
 import {
   createBlankRows,
@@ -1691,215 +1692,244 @@ export default function App() {
         {/* Monthly Summary Dashboard Card - displayed when on archive/weekly or when main header is expanded */}
         {(activeTab !== 'sheet' || !isHeaderHiddenOnSheet) && activeTab !== 'monthly' && activeTab !== 'audit' && activeTab !== 'menu' && (
           <div className="mb-4 sm:mb-6 print:hidden">
-          <div className="bg-white border-2 border-black p-3.5 sm:p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none flex flex-col xl:flex-row xl:items-center justify-between gap-4 w-full max-w-full ml-0 mr-auto">
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-amber-400 border-2 border-black text-black shrink-0 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                  <TrendingUp className="w-6 h-6" />
+            <div className="bg-white border-2 border-black p-3.5 sm:p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none flex flex-col gap-4 w-full max-w-full ml-0 mr-auto">
+              {/* Top Row: Title + Daily/Online Totals + Till Credit Card Totals in line */}
+              <div className="flex flex-wrap xl:flex-nowrap items-center gap-3 2xl:gap-4 w-full">
+                <div className="flex items-center gap-3 shrink-0 mr-1">
+                  <div className="p-2.5 bg-amber-400 border-2 border-black text-black shrink-0 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <TrendingUp className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider text-zinc-700 bg-amber-100/80 px-2 py-0.5 border border-black">
+                        {monthDisplayName}
+                      </span>
+                      <span className="text-[10px] font-mono text-zinc-600 font-medium">
+                        ({monthDaysCount} {monthDaysCount === 1 ? 'day' : 'days'} logged)
+                      </span>
+                    </div>
+                    <h2 className="text-base sm:text-lg font-black text-black tracking-tight mt-0.5">
+                      Monthly Cashing Up Dashboard
+                    </h2>
+                  </div>
                 </div>
+
+                {/* Day Till Total (Tills 1-5 expected takings matching bottom till total figure, excludes online card sales) */}
+                {currentRecord && currentRecordTotals && (
+                  <div
+                    id="top-dashboard-day-till-total"
+                    className="flex items-center gap-2.5 bg-zinc-50 border-2 border-black p-2 sm:p-2.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] shrink-0"
+                    title={`Live Day Till Total for ${formatToUKDate(currentRecord.date)} (Tills 1–5 Expected Takings, excludes online card sales)`}
+                  >
+                    <div className="flex flex-col">
+                      <div className="text-[10px] font-mono font-black uppercase text-zinc-700 flex items-center gap-1.5 tracking-tight">
+                        <span className="bg-amber-400 text-slate-950 font-mono font-black text-[9px] px-1 border border-black rounded-xs">
+                          T
+                        </span>
+                        <span>Day Till Total (1–5)</span>
+                        <span className="text-zinc-500 font-normal">
+                          ({formatToUKDate(currentRecord.date)})
+                        </span>
+                      </div>
+                      <div className="bg-amber-100 border-2 border-slate-900 rounded px-3 py-1 mt-1 text-right font-black text-slate-900 text-base sm:text-xl font-mono shadow-xs">
+                        {formatCurrency(currentRecordTotals.totalCol3Expected)}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Day Online Sales Token (Quick Reference next to Till Totals) */}
+                {currentRecord && (
+                  <div
+                    id="top-dashboard-online-sales"
+                    className="flex items-center gap-2.5 bg-sky-50 border-2 border-black p-2 sm:p-2.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] shrink-0"
+                    title={`Day Online Sales for ${formatToUKDate(currentRecord.date)} (Card takings only • Separate from till drawer)`}
+                  >
+                    <div className="flex flex-col">
+                      <div className="text-[10px] font-mono font-black uppercase text-sky-950 flex items-center gap-1.5 tracking-tight">
+                        <span className="bg-sky-400 text-slate-950 font-mono font-black text-[9px] px-1 border border-black rounded-xs">
+                          @
+                        </span>
+                        <Globe className="w-3.5 h-3.5 text-sky-700 shrink-0" />
+                        <span>Day Online Sales</span>
+                      </div>
+                      <div className="bg-sky-100 border-2 border-slate-900 rounded px-3 py-1 mt-1 text-right font-black text-sky-950 text-base sm:text-xl font-mono shadow-xs flex items-center justify-between gap-2">
+                        <span className="text-[9px] font-mono font-bold text-sky-700 uppercase tracking-tight">Card</span>
+                        <span>{formatCurrency(currentRecordOnlineSales)}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Overall Combined Day Total (Tills 1-5 + Online Card Sales) */}
+                {currentRecord && currentRecordTotals && (
+                  <div
+                    id="top-dashboard-combined-total"
+                    className="flex items-center gap-2.5 bg-emerald-50 border-2 border-black p-2 sm:p-2.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] shrink-0"
+                    title={`Combined Business Total for ${formatToUKDate(currentRecord.date)} (Tills 1-5 Takings + Online Card Sales)`}
+                  >
+                    <div className="flex flex-col">
+                      <div className="text-[10px] font-mono font-black uppercase text-emerald-950 flex items-center gap-1.5 tracking-tight">
+                        <span className="bg-emerald-500 text-white font-mono font-black text-[9px] px-1 border border-black rounded-xs">
+                          ALL
+                        </span>
+                        <span>Overall Day Total</span>
+                        <span className="text-zinc-500 font-normal">
+                          (Tills + Online)
+                        </span>
+                      </div>
+                      <div className="bg-emerald-100 border-2 border-emerald-900 rounded px-3 py-1 mt-1 text-right font-black text-emerald-950 text-base sm:text-xl font-mono shadow-xs">
+                        {formatCurrency((currentRecordTotals.totalCol3Expected || 0) + (currentRecordOnlineSales || 0))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Week Online Sales Token (Quick Reference next to Day Total & Week Total) */}
+                {currentRecord && currentWeekInfo && (
+                  <div
+                    id="top-dashboard-week-online-sales"
+                    className="flex items-center gap-2.5 bg-sky-50 border-2 border-black p-2 sm:p-2.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] shrink-0 cursor-pointer hover:bg-sky-100/70 transition-colors"
+                    onClick={() => setActiveTab('weekly')}
+                    title={`Live Week Online Sales for ${currentWeekInfo.label} (${currentWeekDaysCount} ${currentWeekDaysCount === 1 ? 'day' : 'days'} logged) - Click to view Weekly Report`}
+                  >
+                    <div className="flex flex-col">
+                      <div className="text-[10px] font-mono font-black uppercase text-sky-950 flex items-center gap-1.5 tracking-tight">
+                        <span className="bg-sky-500 text-white font-mono font-black text-[9px] px-1 border border-black rounded-xs">
+                          W@
+                        </span>
+                        <Globe className="w-3.5 h-3.5 text-sky-700 shrink-0" />
+                        <span>Week Online</span>
+                        <span className="text-zinc-500 font-normal">
+                          ({currentWeekInfo.mondayUK.slice(0, 5)}–{currentWeekInfo.sundayUK.slice(0, 5)})
+                        </span>
+                      </div>
+                      <div className="bg-sky-100 border-2 border-slate-900 rounded px-3 py-1 mt-1 text-right font-black text-sky-950 text-base sm:text-xl font-mono shadow-xs flex items-center justify-between gap-2">
+                        <span className="text-[9px] font-mono font-bold text-sky-700 uppercase tracking-tight">Week</span>
+                        <span>{formatCurrency(currentWeekOnlineSalesTotal)}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Till Credit Card Totals (Tills 1-5 Card Total in line with top row) */}
+                {currentRecord && currentRecordTotals && (
+                  <div
+                    id="top-dashboard-till-card-total"
+                    className="flex items-center gap-2.5 bg-indigo-50 border-2 border-black p-2 sm:p-2.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] shrink-0"
+                    title={`Live Till Credit Card Total for ${formatToUKDate(currentRecord.date)} (Tills 1–5 Card Takings, excludes online sales)`}
+                  >
+                    <div className="flex flex-col">
+                      <div className="text-[10px] font-mono font-black uppercase text-indigo-950 flex items-center gap-1.5 tracking-tight">
+                        <span className="bg-indigo-500 text-white font-mono font-black text-[9px] px-1 border border-black rounded-xs">
+                          CC
+                        </span>
+                        <CreditCard className="w-3.5 h-3.5 text-indigo-700 shrink-0" />
+                        <span>Till Card Total (1–5)</span>
+                      </div>
+                      <div className="bg-indigo-100 border-2 border-slate-900 rounded px-3 py-1 mt-1 text-right font-black text-indigo-950 text-base sm:text-xl font-mono shadow-xs flex items-center justify-between gap-2">
+                        <span className="text-[9px] font-mono font-bold text-indigo-700 uppercase tracking-tight">Tills</span>
+                        <span>{formatCurrency(currentRecordTotals.totalCol6Card || currentRecordTotals.totalCol2Card)}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Bottom Row: Week Total (Sys 3) on Left + Monthly Key Metrics Grid moved down on Right */}
+              <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 pt-1">
                 <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider text-zinc-700 bg-amber-100/80 px-2 py-0.5 border border-black">
-                      {monthDisplayName}
-                    </span>
-                    <span className="text-[10px] font-mono text-zinc-600 font-medium">
-                      ({monthDaysCount} {monthDaysCount === 1 ? 'day' : 'days'} logged)
-                    </span>
-                  </div>
-                  <h2 className="text-base sm:text-lg font-black text-black tracking-tight mt-0.5">
-                    Monthly Cashing Up Dashboard
-                  </h2>
+                  {/* Week Total Field Copy (Col 3 Sys Total for calendar week of active day sheet) */}
+                  {currentRecord && currentWeekInfo && (
+                    <div
+                      id="top-dashboard-week-total"
+                      className="inline-flex items-center gap-2.5 bg-zinc-50 border-2 border-black p-2 sm:p-2.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] shrink-0 cursor-pointer hover:bg-amber-50/60 transition-colors"
+                      onClick={() => setActiveTab('weekly')}
+                      title={`Live Week Total for ${currentWeekInfo.label} (${currentWeekDaysCount} ${currentWeekDaysCount === 1 ? 'day' : 'days'} logged, Sys Total Col 3) - Click to view Weekly Report`}
+                    >
+                      <div className="flex flex-col">
+                        <div className="text-[10px] font-mono font-black uppercase text-zinc-700 flex items-center gap-1.5 tracking-tight">
+                          <span className="bg-amber-400 text-slate-950 font-mono font-black text-[9px] px-1 border border-black rounded-xs">
+                            W
+                          </span>
+                          <span>Week Total (Sys 3)</span>
+                          <span className="text-zinc-500 font-normal">
+                            ({currentWeekInfo.mondayUK.slice(0, 5)}–{currentWeekInfo.sundayUK.slice(0, 5)})
+                          </span>
+                        </div>
+                        <div className="bg-amber-100 border-2 border-slate-900 rounded px-3 py-1 mt-1 text-right font-black text-slate-900 text-base sm:text-xl font-mono shadow-xs">
+                          {formatCurrency(currentWeekSys3Total)}
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </div>
 
-              {/* Day Till Total (Tills 1-5 expected takings matching bottom till total figure, excludes online card sales) */}
-              {currentRecord && currentRecordTotals && (
-                <div
-                  id="top-dashboard-day-till-total"
-                  className="flex items-center gap-2.5 bg-zinc-50 border-2 border-black p-2 sm:p-2.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] shrink-0"
-                  title={`Live Day Till Total for ${formatToUKDate(currentRecord.date)} (Tills 1–5 Expected Takings, excludes online card sales)`}
-                >
-                  <div className="flex flex-col">
-                    <div className="text-[10px] font-mono font-black uppercase text-zinc-700 flex items-center gap-1.5 tracking-tight">
-                      <span className="bg-amber-400 text-slate-950 font-mono font-black text-[9px] px-1 border border-black rounded-xs">
-                        T
-                      </span>
-                      <span>Day Till Total (1–5)</span>
-                      <span className="text-zinc-500 font-normal">
-                        ({formatToUKDate(currentRecord.date)})
-                      </span>
+                {/* Key Metrics Grid (Moved down) */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 border-t-2 xl:border-t-0 xl:border-l-2 border-black pt-3 xl:pt-0 xl:pl-5">
+                  {/* Metric 1: Monthly Total Revenue */}
+                  <div className="bg-zinc-50 border-2 border-black p-2.5 sm:p-3 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <div className="text-[10px] font-mono font-bold uppercase text-zinc-600 flex items-center gap-1">
+                      <Receipt className="w-3.5 h-3.5 text-amber-600 shrink-0" /> Total Revenue
                     </div>
-                    <div className="bg-amber-100 border-2 border-slate-900 rounded px-3 py-1 mt-1 text-right font-black text-slate-900 text-base sm:text-xl font-mono shadow-xs">
-                      {formatCurrency(currentRecordTotals.totalCol3Expected)}
+                    <div className="text-base sm:text-xl font-black font-mono text-black mt-1">
+                      {formatCurrency(monthTotalRevenue)}
                     </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Day Online Sales Token (Quick Reference next to Till Totals) */}
-              {currentRecord && (
-                <div
-                  id="top-dashboard-online-sales"
-                  className="flex items-center gap-2.5 bg-sky-50 border-2 border-black p-2 sm:p-2.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] shrink-0"
-                  title={`Day Online Sales for ${formatToUKDate(currentRecord.date)} (Card takings only • Separate from till drawer)`}
-                >
-                  <div className="flex flex-col">
-                    <div className="text-[10px] font-mono font-black uppercase text-sky-950 flex items-center gap-1.5 tracking-tight">
-                      <span className="bg-sky-400 text-slate-950 font-mono font-black text-[9px] px-1 border border-black rounded-xs">
-                        @
-                      </span>
-                      <Globe className="w-3.5 h-3.5 text-sky-700 shrink-0" />
-                      <span>Day Online Sales</span>
-                    </div>
-                    <div className="bg-sky-100 border-2 border-slate-900 rounded px-3 py-1 mt-1 text-right font-black text-sky-950 text-base sm:text-xl font-mono shadow-xs flex items-center justify-between gap-2">
-                      <span className="text-[9px] font-mono font-bold text-sky-700 uppercase tracking-tight">Card</span>
-                      <span>{formatCurrency(currentRecordOnlineSales)}</span>
+                    <div className="text-[10px] font-mono text-zinc-500 mt-0.5">
+                      Actual takings
                     </div>
                   </div>
-                </div>
-              )}
 
-              {/* Overall Combined Day Total (Tills 1-5 + Online Card Sales) */}
-              {currentRecord && currentRecordTotals && (
-                <div
-                  id="top-dashboard-combined-total"
-                  className="flex items-center gap-2.5 bg-emerald-50 border-2 border-black p-2 sm:p-2.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] shrink-0"
-                  title={`Combined Business Total for ${formatToUKDate(currentRecord.date)} (Tills 1-5 Takings + Online Card Sales)`}
-                >
-                  <div className="flex flex-col">
-                    <div className="text-[10px] font-mono font-black uppercase text-emerald-950 flex items-center gap-1.5 tracking-tight">
-                      <span className="bg-emerald-500 text-white font-mono font-black text-[9px] px-1 border border-black rounded-xs">
-                        ALL
-                      </span>
-                      <span>Overall Day Total</span>
-                      <span className="text-zinc-500 font-normal">
-                        (Tills + Online)
-                      </span>
+                  {/* Metric 2: Average Daily Variance */}
+                  <div className="bg-zinc-50 border-2 border-black p-2.5 sm:p-3 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <div className="text-[10px] font-mono font-bold uppercase text-zinc-600 flex items-center gap-1">
+                      <Scale className="w-3.5 h-3.5 text-blue-600 shrink-0" /> Avg Daily Variance
                     </div>
-                    <div className="bg-emerald-100 border-2 border-emerald-900 rounded px-3 py-1 mt-1 text-right font-black text-emerald-950 text-base sm:text-xl font-mono shadow-xs">
-                      {formatCurrency((currentRecordTotals.totalCol3Expected || 0) + (currentRecordOnlineSales || 0))}
+                    <div
+                      className={`text-base sm:text-xl font-black font-mono mt-1 ${
+                        avgDailyVariance > 0
+                          ? 'text-emerald-700'
+                          : avgDailyVariance < 0
+                          ? 'text-rose-700'
+                          : 'text-zinc-800'
+                      }`}
+                    >
+                      {formatCurrency(avgDailyVariance, true)}
                     </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Week Online Sales Token (Quick Reference next to Day Total & Week Total) */}
-              {currentRecord && currentWeekInfo && (
-                <div
-                  id="top-dashboard-week-online-sales"
-                  className="flex items-center gap-2.5 bg-sky-50 border-2 border-black p-2 sm:p-2.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] shrink-0 cursor-pointer hover:bg-sky-100/70 transition-colors"
-                  onClick={() => setActiveTab('weekly')}
-                  title={`Live Week Online Sales for ${currentWeekInfo.label} (${currentWeekDaysCount} ${currentWeekDaysCount === 1 ? 'day' : 'days'} logged) - Click to view Weekly Report`}
-                >
-                  <div className="flex flex-col">
-                    <div className="text-[10px] font-mono font-black uppercase text-sky-950 flex items-center gap-1.5 tracking-tight">
-                      <span className="bg-sky-500 text-white font-mono font-black text-[9px] px-1 border border-black rounded-xs">
-                        W@
-                      </span>
-                      <Globe className="w-3.5 h-3.5 text-sky-700 shrink-0" />
-                      <span>Week Online</span>
-                      <span className="text-zinc-500 font-normal">
-                        ({currentWeekInfo.mondayUK.slice(0, 5)}–{currentWeekInfo.sundayUK.slice(0, 5)})
-                      </span>
-                    </div>
-                    <div className="bg-sky-100 border-2 border-slate-900 rounded px-3 py-1 mt-1 text-right font-black text-sky-950 text-base sm:text-xl font-mono shadow-xs flex items-center justify-between gap-2">
-                      <span className="text-[9px] font-mono font-bold text-sky-700 uppercase tracking-tight">Week</span>
-                      <span>{formatCurrency(currentWeekOnlineSalesTotal)}</span>
+                    <div className="text-[10px] font-mono text-zinc-500 mt-0.5">
+                      {avgDailyVariance === 0
+                        ? 'Balanced on avg'
+                        : avgDailyVariance > 0
+                        ? 'Average overage'
+                        : 'Average shortage'}
                     </div>
                   </div>
-                </div>
-              )}
 
-              {/* Week Total Field Copy (Col 3 Sys Total for calendar week of active day sheet) */}
-              {currentRecord && currentWeekInfo && (
-                <div
-                  id="top-dashboard-week-total"
-                  className="flex items-center gap-2.5 bg-zinc-50 border-2 border-black p-2 sm:p-2.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] shrink-0 cursor-pointer hover:bg-amber-50/60 transition-colors"
-                  onClick={() => setActiveTab('weekly')}
-                  title={`Live Week Total for ${currentWeekInfo.label} (${currentWeekDaysCount} ${currentWeekDaysCount === 1 ? 'day' : 'days'} logged, Sys Total Col 3) - Click to view Weekly Report`}
-                >
-                  <div className="flex flex-col">
-                    <div className="text-[10px] font-mono font-black uppercase text-zinc-700 flex items-center gap-1.5 tracking-tight">
-                      <span className="bg-amber-400 text-slate-950 font-mono font-black text-[9px] px-1 border border-black rounded-xs">
-                        W
-                      </span>
-                      <span>Week Total (Sys 3)</span>
-                      <span className="text-zinc-500 font-normal">
-                        ({currentWeekInfo.mondayUK.slice(0, 5)}–{currentWeekInfo.sundayUK.slice(0, 5)})
-                      </span>
+                  {/* Metric 3: Total Month Variance */}
+                  <div className="col-span-2 sm:col-span-1 bg-zinc-50 border-2 border-black p-2.5 sm:p-3 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <div className="text-[10px] font-mono font-bold uppercase text-zinc-600 flex items-center gap-1">
+                      <Coins className="w-3.5 h-3.5 text-purple-600 shrink-0" /> Month Variance
                     </div>
-                    <div className="bg-amber-100 border-2 border-slate-900 rounded px-3 py-1 mt-1 text-right font-black text-slate-900 text-base sm:text-xl font-mono shadow-xs">
-                      {formatCurrency(currentWeekSys3Total)}
+                    <div
+                      className={`text-base sm:text-xl font-black font-mono mt-1 ${
+                        monthTotalVariance > 0
+                          ? 'text-emerald-700'
+                          : monthTotalVariance < 0
+                          ? 'text-rose-700'
+                          : 'text-zinc-800'
+                      }`}
+                    >
+                      {formatCurrency(monthTotalVariance, true)}
+                    </div>
+                    <div className="text-[10px] font-mono text-zinc-500 mt-0.5">
+                      Monthly net total
                     </div>
                   </div>
-                </div>
-              )}
-            </div>
-
-            {/* Key Metrics Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 border-t-2 xl:border-t-0 xl:border-l-2 border-black pt-3 xl:pt-0 xl:pl-5">
-              {/* Metric 1: Monthly Total Revenue */}
-              <div className="bg-zinc-50 border-2 border-black p-2.5 sm:p-3 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                <div className="text-[10px] font-mono font-bold uppercase text-zinc-600 flex items-center gap-1">
-                  <Receipt className="w-3.5 h-3.5 text-amber-600 shrink-0" /> Total Revenue
-                </div>
-                <div className="text-base sm:text-xl font-black font-mono text-black mt-1">
-                  {formatCurrency(monthTotalRevenue)}
-                </div>
-                <div className="text-[10px] font-mono text-zinc-500 mt-0.5">
-                  Actual takings
-                </div>
-              </div>
-
-              {/* Metric 2: Average Daily Variance */}
-              <div className="bg-zinc-50 border-2 border-black p-2.5 sm:p-3 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                <div className="text-[10px] font-mono font-bold uppercase text-zinc-600 flex items-center gap-1">
-                  <Scale className="w-3.5 h-3.5 text-blue-600 shrink-0" /> Avg Daily Variance
-                </div>
-                <div
-                  className={`text-base sm:text-xl font-black font-mono mt-1 ${
-                    avgDailyVariance > 0
-                      ? 'text-emerald-700'
-                      : avgDailyVariance < 0
-                      ? 'text-rose-700'
-                      : 'text-zinc-800'
-                  }`}
-                >
-                  {formatCurrency(avgDailyVariance, true)}
-                </div>
-                <div className="text-[10px] font-mono text-zinc-500 mt-0.5">
-                  {avgDailyVariance === 0
-                    ? 'Balanced on avg'
-                    : avgDailyVariance > 0
-                    ? 'Average overage'
-                    : 'Average shortage'}
-                </div>
-              </div>
-
-              {/* Metric 3: Total Month Variance */}
-              <div className="col-span-2 sm:col-span-1 bg-zinc-50 border-2 border-black p-2.5 sm:p-3 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                <div className="text-[10px] font-mono font-bold uppercase text-zinc-600 flex items-center gap-1">
-                  <Coins className="w-3.5 h-3.5 text-purple-600 shrink-0" /> Month Variance
-                </div>
-                <div
-                  className={`text-base sm:text-xl font-black font-mono mt-1 ${
-                    monthTotalVariance > 0
-                      ? 'text-emerald-700'
-                      : monthTotalVariance < 0
-                      ? 'text-rose-700'
-                      : 'text-zinc-800'
-                  }`}
-                >
-                  {formatCurrency(monthTotalVariance, true)}
-                </div>
-                <div className="text-[10px] font-mono text-zinc-500 mt-0.5">
-                  Monthly net total
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
         {activeTab === 'sheet' && currentRecord && (
           <>
