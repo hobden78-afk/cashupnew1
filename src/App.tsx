@@ -60,6 +60,7 @@ import { BackupModal } from './components/BackupModal';
 import { DeleteConfirmModal } from './components/DeleteConfirmModal';
 import { GoogleCalendarModal } from './components/GoogleCalendarModal';
 import { DateRangeReportModal } from './components/DateRangeReportModal';
+import { MonthSheetPrintModal } from './components/MonthSheetPrintModal';
 import { BulkExportModal } from './components/BulkExportModal';
 import { OperatorModal } from './components/OperatorModal';
 import { NewRecordModal } from './components/NewRecordModal';
@@ -271,6 +272,7 @@ export default function App() {
 
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
   const [isRangeReportOpen, setIsRangeReportOpen] = useState(false);
+  const [isMonthSheetReportOpen, setIsMonthSheetReportOpen] = useState(false);
   const [isBulkExportOpen, setIsBulkExportOpen] = useState(false);
   const [isStaffModalOpen, setIsStaffModalOpen] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
@@ -1944,6 +1946,7 @@ export default function App() {
                 onDeleteRecord={handleDeleteActiveRecord}
                 onOpenWeeklyReport={() => setActiveTab('weekly')}
                 onOpenMonthlyReport={() => setActiveTab('monthly')}
+                onOpenMonthSheetReport={() => setIsMonthSheetReportOpen(true)}
                 onExportExcel={handleExportCurrentCSV}
                 onPrevRecord={handlePrevRecord}
                 onNextRecord={handleNextRecord}
@@ -1973,6 +1976,7 @@ export default function App() {
                 onDeleteRecord={handleDeleteActiveRecord}
                 onOpenWeeklyReport={() => setActiveTab('weekly')}
                 onOpenMonthlyReport={() => setActiveTab('monthly')}
+                onOpenMonthSheetReport={() => setIsMonthSheetReportOpen(true)}
                 onExportExcel={handleExportCurrentCSV}
                 onPrevRecord={handlePrevRecord}
                 onNextRecord={handleNextRecord}
@@ -2081,6 +2085,7 @@ export default function App() {
             onForceCloudSync={handleForceCloudSync}
             onOpenGoogleCalendar={() => setIsCalendarModalOpen(true)}
             onOpenRangeReport={() => setIsRangeReportOpen(true)}
+            onOpenMonthSheetReport={() => setIsMonthSheetReportOpen(true)}
             onOpenBulkExport={() => setIsBulkExportOpen(true)}
             onOpenStaffModal={() => setIsStaffModalOpen(true)}
             onOpenShareModal={() => setIsShareModalOpen(true)}
@@ -2180,6 +2185,16 @@ export default function App() {
           setActiveRecordId(id);
           setActiveTab('sheet');
         }}
+      />
+
+      {/* Monthly Cashing Sheet Report (Daily Report Format with Custom Dates) */}
+      <MonthSheetPrintModal
+        isOpen={isMonthSheetReportOpen}
+        onClose={() => setIsMonthSheetReportOpen(false)}
+        records={records}
+        operators={operators}
+        referenceDate={currentRecord?.date}
+        financialYearFormat={financialYearFormat}
       />
 
       {/* Bulk Export All (CSV & PDF) Modal */}

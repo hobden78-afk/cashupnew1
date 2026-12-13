@@ -47,6 +47,7 @@ interface MenuViewProps {
   onForceCloudSync?: () => void;
   onOpenGoogleCalendar?: () => void;
   onOpenRangeReport?: () => void;
+  onOpenMonthSheetReport?: () => void;
   onOpenBulkExport?: () => void;
   onOpenStaffModal?: () => void;
   onOpenShareModal: () => void;
@@ -80,6 +81,7 @@ export const MenuView: React.FC<MenuViewProps> = ({
   onForceCloudSync,
   onOpenGoogleCalendar,
   onOpenRangeReport,
+  onOpenMonthSheetReport,
   onOpenBulkExport,
   onOpenStaffModal,
   onOpenShareModal,
@@ -342,6 +344,19 @@ export const MenuView: React.FC<MenuViewProps> = ({
                       <span>Bulk Export All to CSV</span>
                     </div>
                     <span className="text-[10px] bg-zinc-800 px-1.5 py-0.5 rounded font-mono">Master Sheet</span>
+                  </button>
+                )}
+
+                {onOpenMonthSheetReport && (
+                  <button
+                    onClick={onOpenMonthSheetReport}
+                    className="w-full flex items-center justify-between px-3 py-2.5 bg-sky-500 hover:bg-sky-400 text-black font-extrabold text-xs uppercase tracking-wider border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-black" />
+                      <span>Monthly Sheet Report</span>
+                    </div>
+                    <span className="text-[10px] bg-black text-white px-1.5 py-0.5 rounded font-mono">Daily Format</span>
                   </button>
                 )}
 

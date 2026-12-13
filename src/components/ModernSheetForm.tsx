@@ -66,6 +66,7 @@ interface ModernSheetFormProps {
   onDeleteRecord: () => void;
   onOpenWeeklyReport: () => void;
   onOpenMonthlyReport?: () => void;
+  onOpenMonthSheetReport?: () => void;
   onExportExcel: () => void;
   onPrevRecord: () => void;
   onNextRecord: () => void;
@@ -95,6 +96,7 @@ export const ModernSheetForm: React.FC<ModernSheetFormProps> = ({
   onDeleteRecord,
   onOpenWeeklyReport,
   onOpenMonthlyReport,
+  onOpenMonthSheetReport,
   onExportExcel,
   onPrevRecord,
   onNextRecord,
@@ -512,6 +514,20 @@ export const ModernSheetForm: React.FC<ModernSheetFormProps> = ({
               <Printer className="w-3 h-3 text-amber-400" />
               Print
             </button>
+            {onOpenMonthSheetReport && (
+              <>
+                <span className="w-px h-3.5 bg-zinc-700" />
+                <button
+                  type="button"
+                  onClick={onOpenMonthSheetReport}
+                  className="flex items-center gap-1 px-2 py-0.5 text-xs font-bold text-sky-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+                  title="Monthly Cashing Sheet (Daily Report format with custom dates)"
+                >
+                  <Calendar className="w-3 h-3 text-sky-400" />
+                  Month
+                </button>
+              </>
+            )}
             <span className="w-px h-3.5 bg-zinc-700" />
             <button
               type="button"

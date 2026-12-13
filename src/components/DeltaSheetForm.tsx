@@ -63,6 +63,7 @@ interface DeltaSheetFormProps {
   onDeleteRecord: () => void;
   onOpenWeeklyReport: () => void;
   onOpenMonthlyReport?: () => void;
+  onOpenMonthSheetReport?: () => void;
   onExportExcel: () => void;
   onPrevRecord: () => void;
   onNextRecord: () => void;
@@ -92,6 +93,7 @@ export const DeltaSheetForm: React.FC<DeltaSheetFormProps> = ({
   onDeleteRecord,
   onOpenWeeklyReport,
   onOpenMonthlyReport,
+  onOpenMonthSheetReport,
   onExportExcel,
   onPrevRecord,
   onNextRecord,
@@ -532,6 +534,20 @@ export const DeltaSheetForm: React.FC<DeltaSheetFormProps> = ({
                 <Printer className="w-3 h-3 text-amber-400" />
                 <span>Print</span>
               </button>
+              {onOpenMonthSheetReport && (
+                <>
+                  <span className="w-px h-3.5 bg-slate-700" />
+                  <button
+                    type="button"
+                    onClick={onOpenMonthSheetReport}
+                    className="flex items-center gap-1 px-2 py-0.5 text-xs font-bold text-sky-300 hover:text-white hover:bg-slate-800 rounded transition-colors cursor-pointer"
+                    title="Monthly Cashing Sheet (Daily Report format with custom dates)"
+                  >
+                    <Calendar className="w-3 h-3 text-sky-400" />
+                    <span>Month</span>
+                  </button>
+                </>
+              )}
               <span className="w-px h-3.5 bg-slate-700" />
               <button
                 type="button"
@@ -1840,6 +1856,19 @@ export const DeltaSheetForm: React.FC<DeltaSheetFormProps> = ({
               <Printer className="w-3.5 h-3.5" />
               Print Day Page
             </button>
+
+            {/* Print Month Sheet (Daily Report Format with Custom Dates) */}
+            {onOpenMonthSheetReport && (
+              <button
+                type="button"
+                onClick={onOpenMonthSheetReport}
+                className="bg-slate-900 hover:bg-slate-800 text-sky-300 font-extrabold text-xs px-3 py-2 rounded border-2 border-sky-400 shadow-xs active:scale-95 transition-all cursor-pointer text-center flex items-center justify-center gap-1"
+                title="Monthly Cashing Sheet Report in exact Daily Report format with custom date inputs"
+              >
+                <Calendar className="w-3.5 h-3.5 text-sky-400" />
+                Print Month Sheet
+              </button>
+            )}
 
             {/* Print-Friendly Thermal View */}
             <button

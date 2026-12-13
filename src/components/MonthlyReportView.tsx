@@ -55,6 +55,7 @@ import {
 import { FinancialYearSwitcher, FinancialYearFormat } from './FinancialYearSwitcher';
 import { exportMonthlyReportToPDF } from '../utils/pdfExport';
 import { triggerBrowserPrint, openPrintableTab } from '../utils/printHelper';
+import { MonthSheetPrintModal } from './MonthSheetPrintModal';
 
 interface MonthlyReportViewProps {
   records: SheetRecord[];
@@ -111,6 +112,7 @@ export const MonthlyReportView: React.FC<MonthlyReportViewProps> = ({
   const [activeChartTab, setActiveChartTab] = useState<'takings' | 'variance'>('takings');
   const [isPrintModalOpen, setIsPrintModalOpen] = useState(false);
   const [printBlobUrl, setPrintBlobUrl] = useState<string | null>(null);
+  const [isMonthSheetModalOpen, setIsMonthSheetModalOpen] = useState(false);
 
   // Available unique Year-Month combinations in dataset for quick month picker
   const availableMonths = useMemo(() => {
@@ -1005,6 +1007,15 @@ export const MonthlyReportView: React.FC<MonthlyReportViewProps> = ({
               <Download className="w-4 h-4 text-amber-600" />
             )}
             <span>{isExportingPDF ? 'Generating PDF...' : 'Download PDF'}</span>
+          </button>
+
+          <button
+            onClick={() => setIsMonthSheetModalOpen(true)}
+            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider bg-black hover:bg-zinc-800 text-amber-400 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"
+            title="Open single-page Monthly Sheet in exact Daily Report format with custom dates"
+          >
+            <Receipt className="w-4 h-4 text-amber-400" />
+            <span>Month Sheet (Daily Format)</span>
           </button>
 
           <button
@@ -1968,6 +1979,17 @@ export const MonthlyReportView: React.FC<MonthlyReportViewProps> = ({
           </div>
         </div>
       )}
+      {/* Monthly Cashing Sheet (Daily Report Format with Custom Dates) */}
+      <MonthSheetPrintModal
+        isOpen={isMonthSheetModalOpen}
+        onClose={() => setIsMonthSheetModalOpen(false)}
+        records={records}
+        operators={operators}
+        initialStartDate={startDate}
+        initialEndDate={endDate}
+        initialOperator={selectedOperator}
+        financialYearFormat={financialYearFormat}
+      />
     </div>
   );
 };
